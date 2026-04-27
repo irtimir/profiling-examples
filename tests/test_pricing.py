@@ -1,7 +1,5 @@
 from decimal import Decimal
 
-import pytest
-
 from app.services.pricing import PricedItem, calculate_cart
 
 
@@ -29,11 +27,6 @@ def test_volume_only_no_promo() -> None:
     assert total == Decimal("190.00")
 
 
-@pytest.mark.xfail(
-    reason="Bad implementation in step-1 — promo computed from raw, not from "
-    "volume-discounted subtotal. Fix is one line in app/services/pricing.py.",
-    strict=True,
-)
 def test_combo_promo_and_volume() -> None:
     items = _items()
     subtotal, discount, total = calculate_cart(items, promo_pct=10)
