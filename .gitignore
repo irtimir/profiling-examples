@@ -220,3 +220,17 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Profiling artifacts (re-generated on every run)
+*.prof
+mprofile_*.dat
+flame*.svg
+py-spy-*.svg
+profile_*.svg
+
+# Docker stuff:
+compose.override.yml
+compose.override.yaml
+profiles/*
+!profiles/.gitkeep
+private/

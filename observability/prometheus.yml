@@ -1,0 +1,12 @@
+global:
+  scrape_interval: 5s
+  evaluation_interval: 5s
+
+scrape_configs:
+  - job_name: shop-app
+    static_configs:
+      - targets: ["app:8000"]
+
+  # The mocked supplier is intentionally NOT scraped — it stands in for a
+  # third-party service we don't own.  Use its /health endpoint or its logs
+  # for visibility instead.

@@ -1,7 +1,43 @@
 [project]
 name = "profiling-examples-demo"
 version = "0.1.0"
-description = "Add your description here"
+description = "FastAPI e-commerce demo for the practical profiling & debugging webinar"
 readme = "README.md"
 requires-python = ">=3.13"
-dependencies = []
+
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.32",
+    "sqlalchemy[asyncio]>=2.0.36",
+    "asyncpg>=0.30",
+    "redis>=5.2",
+    "httpx>=0.28",
+    "requests>=2.32",
+    "pydantic>=2.10",
+    "pydantic-settings>=2.7",
+    "debugpy>=1.8",
+    "memory-profiler>=0.61",
+    "pympler>=1.1",
+    "snakeviz>=2.2",
+    "faker>=33.1",
+    "opentelemetry-distro>=0.50b0",
+    "opentelemetry-exporter-otlp>=1.29",
+    "opentelemetry-instrumentation-fastapi>=0.50b0",
+    "opentelemetry-instrumentation-sqlalchemy>=0.50b0",
+    "opentelemetry-instrumentation-httpx>=0.50b0",
+    "opentelemetry-instrumentation-asyncpg>=0.50b0",
+    "opentelemetry-instrumentation-redis>=0.50b0",
+    "opentelemetry-instrumentation-requests>=0.50b0",
+    "prometheus-fastapi-instrumentator>=7.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3",
+    "pytest-asyncio>=0.25",
+    "aiomonitor>=0.7",
+]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
