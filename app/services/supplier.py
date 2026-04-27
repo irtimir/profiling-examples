@@ -1,3 +1,5 @@
+import asyncio
+
 import httpx
 
 from app.config import settings
@@ -12,7 +14,4 @@ async def fetch_availability(sku: str) -> dict:
 
 
 async def check_many(skus: list[str]) -> list[dict]:
-    results: list[dict] = []
-    for sku in skus:
-        results.append(await fetch_availability(sku))
-    return results
+    return list(await asyncio.gather(*(fetch_availability(sku) for sku in skus)))
